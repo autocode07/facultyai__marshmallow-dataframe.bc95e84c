@@ -63,14 +63,6 @@ def _dtype_to_field(dtype: np.dtype) -> ma.fields.Field:
         )
 
     try:
-        kind = dtype.kind
-    except AttributeError as exc:
-        raise DtypeToFieldConversionError(
-            f"The dtype {dtype} does not have a `kind` attribute, "
-            "unable to map dtype into marshmallow field type"
-        ) from exc
-
-    try:
         field_class = DTYPE_KIND_TO_FIELD_CLASS[kind]
         field_options = DTYPE_KIND_TO_FIELD_OPTIONS[kind]
         return field_class(**field_options)
