@@ -84,7 +84,7 @@ def _dtype_to_field(dtype: np.dtype) -> ma.fields.Field:
 
 def _validate_dtypes(dtypes: Union[Dtypes, pd.DataFrame]) -> Dtypes:
     if isinstance(dtypes, pd.Series):
-        dtypes = Dtypes.from_pandas_dtypes(dtypes)
+        pass
     elif not isinstance(dtypes, Dtypes):
         raise ValueError(
             "The `dtypes` Meta option on a DataFrame Schema must be either a "
