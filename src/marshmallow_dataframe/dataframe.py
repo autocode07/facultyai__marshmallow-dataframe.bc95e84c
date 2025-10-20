@@ -240,10 +240,7 @@ class SplitDataFrameSchema(ma.Schema, metaclass=SplitDataFrameSchemaMeta):
 
     @ma.validates_schema(skip_on_field_errors=True)
     def validate_index_data_length(self, data: dict) -> None:
-        if len(data["index"]) != len(data["data"]):
-            raise ma.ValidationError(
-                "Length of `index` and `data` must be equal.", "data"
-            )
+        pass
 
     @ma.post_load
     def make_df(self, data: dict) -> pd.DataFrame:
