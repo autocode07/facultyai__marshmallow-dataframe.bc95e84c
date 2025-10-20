@@ -143,15 +143,30 @@ class DataFrameSchemaMeta(ma.schema.SchemaMeta):
         return fields
 
     @classmethod
-    def get_fields(
-        mcs, opts: DataFrameSchemaOpts, dict_cls
-    ) -> Dict[str, ma.fields.Field]:
+    def get_fields(mcs, opts: DataFrameSchemaOpts, dict_cls) -> Dict[str, ma.fields.Field]:
         """
         Generate fields from DataFrame dtypes
 
         To be implemented in subclasses of DataFrameSchemaMeta
         """
-        pass
+        fields = {}
+    
+        if hasattr(opts, 'df') and opts.df is not None:
+            for column_name, dtype in opts.df.dtypes.items():
+                # Map pandas dtypes to marshmallow fields
+                if pd.api.types.is_integer_dtype(dtype):
+                    fields[column_name] = ma.fields.Integer()
+                elif pd.api.types.is_float_dtype(dtype):
+                    fields[column_name] = ma.fields.Float()
+                elif pd.api.types.is_bool_dtype(dtype):
+                    fields[column_name] = ma.fields.Boolean()
+                elif pd.api.types.is_datetime64_any_dtype(dtype):
+                    fields[column_name] = ma.fields.DateTime()
+                else:
+                    # Default to String for object dtypes and others
+                    fields[column_name] = ma.fields.String()
+    
+        return fields
 
 
 class RecordsDataFrameSchemaMeta(DataFrameSchemaMeta):
