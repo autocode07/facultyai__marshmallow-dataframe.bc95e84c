@@ -188,34 +188,6 @@ class SplitDataFrameSchemaMeta(DataFrameSchemaMeta):
         mcs, opts: DataFrameSchemaOpts, dict_cls
     ) -> Dict[str, ma.fields.Field]:
 
-        if opts.dtypes is not None:
-            index_dtype = opts.index_dtype
-
-            fields: Dict[str, ma.fields.Field] = dict_cls()
-
-            data_tuple_fields = [
-                _dtype_to_field(dtype) for dtype in opts.dtypes.dtypes
-            ]
-            fields["data"] = ma.fields.List(
-                ma.fields.Tuple(data_tuple_fields), required=True
-            )
-
-            index_field = (
-                ma.fields.Raw()
-                if index_dtype is None
-                else _dtype_to_field(index_dtype)
-            )
-
-            fields["index"] = ma.fields.List(index_field, required=True)
-
-            fields["columns"] = ma.fields.List(
-                ma.fields.String,
-                required=True,
-                validate=ma.validate.Equal(opts.dtypes.columns),
-            )
-
-            return fields
-
         return dict_cls()
 
 
