@@ -44,7 +44,7 @@ class Dtypes(NamedTuple):
         )
 
     def to_pandas_dtypes(self) -> pd.DataFrame:
-        return pd.DataFrame(index=self.columns, data=self.dtypes)
+        return pd.Series(data=self.dtypes, index=self.columns)
 
 
 class DtypeToFieldConversionError(Exception):
