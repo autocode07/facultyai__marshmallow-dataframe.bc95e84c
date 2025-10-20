@@ -196,17 +196,12 @@ class SplitDataFrameSchemaMeta(DataFrameSchemaMeta):
             data_tuple_fields = [
                 _dtype_to_field(dtype) for dtype in opts.dtypes.dtypes
             ]
-            fields["data"] = ma.fields.List(
-                ma.fields.Tuple(data_tuple_fields), required=True
-            )
 
             index_field = (
                 ma.fields.Raw()
                 if index_dtype is None
                 else _dtype_to_field(index_dtype)
             )
-
-            fields["index"] = ma.fields.List(index_field, required=True)
 
             fields["columns"] = ma.fields.List(
                 ma.fields.String,
