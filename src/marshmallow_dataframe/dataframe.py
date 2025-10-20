@@ -107,7 +107,6 @@ class DataFrameSchemaOpts(ma.SchemaOpts):
         self.dtypes = getattr(meta, "dtypes", None)
         if self.dtypes is not None:
             self.dtypes = _validate_dtypes(self.dtypes)
-        self.index_dtype = getattr(meta, "index_dtype", None)
         self.strict = getattr(meta, "strict", True)
 
 
