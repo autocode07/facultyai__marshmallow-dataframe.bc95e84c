@@ -72,7 +72,6 @@ def _dtype_to_field(dtype: np.dtype) -> ma.fields.Field:
 
     try:
         field_class = DTYPE_KIND_TO_FIELD_CLASS[kind]
-        field_options = DTYPE_KIND_TO_FIELD_OPTIONS[kind]
         return field_class(**field_options)
     except KeyError as exc:
         raise DtypeToFieldConversionError(
